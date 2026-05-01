@@ -1,3 +1,4 @@
+from dataclasses import dataclass, field
 from contextlib import contextmanager
 
 class BookError(Exception):
@@ -76,7 +77,7 @@ def library_session(name):
     else:
         pass
     finally:
-        print(f"<<< Closed: {name} ({len(shelf)} books)")`
+        print(f"<<< Closed: {name} ({len(shelf)} books)")
 
 with library_session("Morning") as shelf:
     shelf.append(Book("The Great Gatsby", "Fiction", 281))
